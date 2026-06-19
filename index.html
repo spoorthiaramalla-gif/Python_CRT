@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ShortBooks — Fiction by Meera Iyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,700;0,9..144,900;1,9..144,500&family=Karla:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream: #FBF7EC;
+    --cream-deep: #F1E9D8;
+    --paper: #FFFEFA;
+    --mint-light: #DCF2E6;
+    --mint: #A6E0C4;
+    --mint-deep: #4C9B7C;
+    --honey-light: #FBE8C0;
+    --honey: #F0C36D;
+    --honey-deep: #C9882B;
+    --ink: #2E3B35;
+    --ink-soft: #80918A;
+    --shadow: rgba(46,59,53,0.10);
+    --radius: 18px;
+  }
+  *{ box-sizing:border-box; margin:0; padding:0; }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Karla', sans-serif; background:var(--cream); color:var(--ink); line-height:1.65; -webkit-font-smoothing:antialiased; }
+  svg{ display:block; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; border:none; cursor:pointer; background:none; color:inherit; }
+  input, textarea, select{ font-family:inherit; border:none; background:none; color:inherit; }
+  input:focus, textarea:focus, select:focus{ outline:none; }
+  button:focus-visible, a:focus-visible, input:focus-visible{ outline:2px solid var(--mint-deep); outline-offset:3px; border-radius:4px; }
+
+  .wrap{ padding:0 clamp(1.25rem, 4vw, 3rem); }
+  .eyebrow{ font-family:'Space Mono', monospace; text-transform:uppercase; letter-spacing:.18em; font-size:.72rem; color:var(--mint-deep); font-weight:700; }
+
+  /* NAV */
+  .nav{ position:sticky; top:0; z-index:60; display:flex; align-items:center; justify-content:space-between; gap:1.5rem; padding:1rem clamp(1.25rem,4vw,3rem); background:rgba(251,247,236,0.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--cream-deep); }
+  .logo{ display:flex; align-items:center; gap:.55rem; font-family:'Fraunces', serif; font-weight:800; font-size:1.35rem; letter-spacing:-0.01em; flex-shrink:0; }
+  .logo-mark{ width:26px; height:26px; color:var(--mint-deep); }
+  .nav-links{ display:flex; gap:2rem; font-size:.92rem; font-weight:500; }
+  .nav-links a{ position:relative; padding:.25rem 0; transition:color .2s; }
+  .nav-links a:hover{ color:var(--mint-deep); }
+  .nav-links a::after{ content:""; position:absolute; left:0; bottom:-2px; width:0; height:2px; background:var(--mint-deep); transition:width .25s ease; }
+  .nav-links a:hover::after{ width:100%; }
+  .nav-right{ display:flex; align-items:center; gap:1.1rem; }
+  .search-box{ display:flex; align-items:center; gap:.5rem; background:var(--paper); border:1px solid var(--cream-deep); border-radius:999px; padding:.5rem 1rem; font-size:.85rem; color:var(--ink-soft); transition:border-color .2s; }
+  .search-box:focus-within{ border-color:var(--mint); }
+  .search-box svg{ width:15px; height:15px; flex-shrink:0; }
+  .search-box input{ width:130px; color:var(--ink); font-size:.85rem; }
+  .search-box input::placeholder{ color:var(--ink-soft); }
+  .icon-btn{ position:relative; width:38px; height:38px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:var(--paper); border:1px solid var(--cream-deep); transition:background .2s, border-color .2s, transform .2s; }
+  .icon-btn:hover{ background:var(--mint-light); border-color:var(--mint); transform:translateY(-1px); }
+  .icon-btn svg{ width:18px; height:18px; }
+  .cart-count{ position:absolute; top:-5px; right:-5px; background:var(--honey-deep); color:var(--paper); font-family:'Space Mono', monospace; font-size:.65rem; font-weight:700; border-radius:999px; min-width:18px; height:18px; padding:0 4px; display:flex; align-items:center; justify-content:center; border:2px solid var(--cream); }
+
+  /* ADMIN BTN */
+  .admin-btn{ background:var(--honey-light); border:1px solid var(--honey); color:var(--honey-deep); border-radius:999px; padding:.45rem 1rem; font-size:.78rem; font-weight:700; font-family:'Space Mono', monospace; text-transform:uppercase; letter-spacing:.06em; transition:background .2s; }
+  .admin-btn:hover{ background:var(--honey); }
+
+  /* HERO */
+  .hero{ display:grid; grid-template-columns:1.05fr 1fr; gap:3rem; align-items:center; padding:clamp(2.5rem,7vw,5.5rem) clamp(1.25rem,4vw,3rem) clamp(3rem,8vw,6rem); }
+  .hero-text .eyebrow{ display:block; margin-bottom:1rem; }
+  .hero-text h1{ font-family:'Fraunces', serif; font-weight:800; font-size:clamp(2.4rem,5.4vw,4.2rem); line-height:1.08; letter-spacing:-0.01em; max-width:14ch; }
+  .hero-text h1 em{ font-style:italic; font-weight:500; color:var(--mint-deep); }
+  .hero-text p{ margin:1.4rem 0 2.2rem; color:var(--ink-soft); font-size:1.05rem; max-width:38ch; }
+  .hero-actions{ display:flex; gap:.85rem; flex-wrap:wrap; }
+  .btn{ display:inline-flex; align-items:center; gap:.5rem; padding:.9rem 1.7rem; border-radius:999px; font-weight:700; font-size:.92rem; transition:transform .25s, box-shadow .25s, background .25s, color .25s; }
+  .btn-primary{ background:var(--mint-deep); color:var(--paper); }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 28px -14px var(--mint-deep); }
+  .btn-ghost{ background:transparent; border:1.5px solid var(--ink); color:var(--ink); }
+  .btn-ghost:hover{ background:var(--ink); color:var(--paper); transform:translateY(-2px); }
+
+  .hero-visual{ position:relative; height:380px; }
+  .stack-card{ position:absolute; width:230px; height:300px; border-radius:18px; box-shadow:0 20px 44px -20px var(--shadow); opacity:0; animation: dropIn .7s cubic-bezier(.22,1,.36,1) forwards; }
+  .stack-card.c1{ background:var(--mint-light); top:55px; left:96px; transform:rotate(-10deg); animation-delay:.05s; }
+  .stack-card.c2{ background:var(--honey-light); top:18px; left:48px; transform:rotate(6deg); animation-delay:.18s; }
+  .stack-card.c3{ background:var(--paper); top:6px; left:64px; transform:rotate(-2deg); border:1px solid var(--cream-deep); padding:1.4rem; display:flex; flex-direction:column; justify-content:space-between; animation-delay:.32s; }
+  .stack-card.c3::after{ content:""; position:absolute; top:0; right:0; width:0; height:0; border-style:solid; border-width:0 28px 28px 0; border-color:transparent var(--cream-deep) transparent transparent; }
+  @keyframes dropIn{ from{ opacity:0; transform:translateY(-26px) rotate(var(--r,0deg)) scale(.97); } to{ opacity:1; transform:translateY(0) rotate(var(--r,0deg)) scale(1); } }
+  .stack-card.c1{ --r:-10deg; } .stack-card.c2{ --r:6deg; } .stack-card.c3{ --r:-2deg; }
+  .stamp{ position:absolute; top:14px; right:14px; border:1.5px solid var(--honey-deep); color:var(--honey-deep); font-family:'Space Mono', monospace; font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; padding:.25rem .55rem; border-radius:6px; transform:rotate(7deg); }
+  .stack-no{ font-family:'Space Mono', monospace; font-size:.7rem; color:var(--ink-soft); letter-spacing:.1em; }
+  .stack-title{ font-family:'Fraunces', serif; font-weight:700; font-size:1.3rem; line-height:1.2; margin-top:.5rem; }
+  .stack-meta{ font-family:'Space Mono', monospace; font-size:.7rem; color:var(--mint-deep); text-transform:uppercase; letter-spacing:.08em; }
+
+  /* SHELF SECTIONS */
+  .shelf-section{ padding:2.5rem 0 4rem; }
+  .section-head{ max-width:620px; margin-bottom:2rem; }
+  .section-head .eyebrow{ display:block; margin-bottom:.6rem; }
+  .section-head h2{ font-family:'Fraunces', serif; font-weight:700; font-size:clamp(1.8rem,3.6vw,2.6rem); margin-bottom:.6rem; }
+  .section-head p{ color:var(--ink-soft); font-size:.98rem; max-width:46ch; }
+
+  .folder-tabs, .ribbon-tabs{ display:flex; gap:.4rem; overflow-x:auto; align-items:flex-end; padding-bottom:0; scrollbar-width:thin; }
+  .folder-tab{ font-family:'Space Mono', monospace; font-size:.75rem; text-transform:uppercase; letter-spacing:.07em; font-weight:700; white-space:nowrap; color:var(--ink-soft); background:var(--mint-light); padding:.85rem 1.4rem; border-radius:12px 12px 0 0; border:1px solid transparent; border-bottom:1px solid var(--cream-deep); margin-bottom:-1px; transform:translateY(4px); transition:transform .35s cubic-bezier(.22,1,.36,1), background .3s, color .3s, border-color .3s; position:relative; z-index:1; }
+  .folder-tab:hover{ color:var(--mint-deep); }
+  .folder-tab.active{ background:var(--paper); color:var(--mint-deep); border-color:var(--cream-deep); border-bottom-color:var(--paper); transform:translateY(0); z-index:2; }
+  .folder-content, .ribbon-content{ background:var(--paper); border:1px solid var(--cream-deep); border-radius:4px var(--radius) var(--radius) var(--radius); padding:clamp(1.4rem,3vw,2.4rem); min-height:120px; }
+  .ribbon-tab{ font-family:'Space Mono', monospace; font-size:.75rem; text-transform:uppercase; letter-spacing:.07em; font-weight:700; white-space:nowrap; color:var(--ink-soft); background:var(--honey-light); padding:.85rem 1.5rem; border-radius:12px 12px 0 0; border:1px solid transparent; border-bottom:1px solid var(--cream-deep); margin-bottom:-1px; transform:translateY(4px); transition:transform .35s cubic-bezier(.22,1,.36,1), background .3s, color .3s, border-color .3s; position:relative; z-index:1; }
+  .ribbon-tab:hover{ color:var(--honey-deep); }
+  .ribbon-tab.active{ background:var(--paper); color:var(--honey-deep); border-color:var(--cream-deep); border-bottom-color:var(--paper); transform:translateY(0); z-index:2; }
+
+  /* STORY GRID + CARDS */
+  .story-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(225px,1fr)); gap:1.5rem; }
+  .story-card{ background:var(--cream); border:1px solid var(--cream-deep); border-radius:16px; overflow:hidden; cursor:pointer; transition:transform .35s cubic-bezier(.22,1,.36,1), box-shadow .35s, opacity .4s; display:flex; flex-direction:column; }
+  .story-card:hover{ transform:translateY(-5px); box-shadow:0 18px 36px -20px var(--shadow); }
+  .story-grid.is-switching .story-card{ opacity:0; transform:translateY(14px); }
+  .story-cover{ height:170px; position:relative; padding:1rem; display:flex; flex-direction:column; justify-content:flex-end; }
+  .story-cover .cover-icon{ position:absolute; top:.9rem; right:.9rem; width:26px; height:26px; opacity:.45; }
+  .story-cover .cover-no{ font-family:'Space Mono', monospace; font-size:.68rem; letter-spacing:.1em; opacity:.65; margin-bottom:.3rem; }
+  .story-cover .cover-title{ font-family:'Fraunces', serif; font-weight:700; font-size:1.12rem; line-height:1.25; }
+  .cover--romance{ background:linear-gradient(135deg, var(--mint-light), var(--cream)); }
+  .cover--mystery{ background:linear-gradient(135deg, var(--cream-deep), var(--mint)); }
+  .cover--fantasy{ background:linear-gradient(135deg, var(--honey-light), var(--mint-light)); }
+  .cover--scifi{ background:linear-gradient(135deg, var(--mint), var(--paper)); }
+  .cover--slice{ background:linear-gradient(135deg, var(--honey-light), var(--cream)); }
+  .cover--horror{ background:linear-gradient(135deg, var(--ink-soft), var(--mint-deep)); }
+  .cover--horror .cover-title, .cover--horror .cover-no{ color:var(--paper); }
+  .story-body{ padding:1rem 1.1rem 1.2rem; display:flex; flex-direction:column; gap:.55rem; flex:1; }
+  .story-meta{ font-family:'Space Mono', monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; color:var(--mint-deep); display:flex; gap:.6rem; flex-wrap:wrap; }
+  .story-meta span:nth-child(2){ color:var(--ink-soft); }
+  .story-blurb{ font-size:.88rem; color:var(--ink-soft); flex:1; }
+  .story-footer{ display:flex; justify-content:space-between; align-items:center; margin-top:.3rem; }
+  .story-price{ font-family:'Space Mono', monospace; font-weight:700; color:var(--ink); font-size:.95rem; }
+  .add-btn{ background:var(--mint); color:var(--ink); border-radius:999px; padding:.45rem 1rem; font-size:.74rem; font-weight:700; transition:background .2s, color .2s; }
+  .add-btn:hover{ background:var(--mint-deep); color:var(--paper); }
+  .empty-state{ grid-column:1/-1; text-align:center; padding:2.5rem 1rem; color:var(--ink-soft); font-family:'Space Mono', monospace; font-size:.85rem; text-transform:uppercase; letter-spacing:.08em; }
+
+  /* ── FULL STORY READER ── */
+  .reader-backdrop{ position:fixed; inset:0; background:rgba(46,59,53,0.55); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1.5rem; z-index:400; opacity:0; visibility:hidden; transition:opacity .3s; }
+  .reader-backdrop.open{ opacity:1; visibility:visible; }
+  .reader-modal{ background:var(--paper); border-radius:24px; max-width:680px; width:100%; max-height:92vh; overflow-y:auto; display:flex; flex-direction:column; position:relative; transform:scale(.94) translateY(14px); transition:transform .4s cubic-bezier(.22,1,.36,1); }
+  .reader-backdrop.open .reader-modal{ transform:scale(1) translateY(0); }
+  .reader-header{ position:sticky; top:0; background:var(--paper); border-bottom:1px solid var(--cream-deep); padding:1.2rem 1.8rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; border-radius:24px 24px 0 0; z-index:2; }
+  .reader-header-info .reader-label{ font-family:'Space Mono', monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.1em; color:var(--mint-deep); }
+  .reader-header-info .reader-htitle{ font-family:'Fraunces', serif; font-weight:800; font-size:1.25rem; }
+  .reader-close{ width:34px; height:34px; border-radius:50%; background:var(--cream-deep); display:flex; align-items:center; justify-content:center; font-size:1.3rem; line-height:1; color:var(--ink); transition:background .2s, transform .2s; flex-shrink:0; }
+  .reader-close:hover{ background:var(--cream); transform:rotate(90deg); }
+  .reader-body{ padding:2rem 2.4rem 3rem; }
+  .reader-body p{ font-family:'Fraunces', serif; font-size:1.08rem; color:var(--ink); line-height:1.9; margin-bottom:1.4rem; }
+  .reader-actions{ display:flex; gap:.7rem; margin-top:2rem; padding-top:1.5rem; border-top:1px solid var(--cream-deep); }
+
+  /* STORY MODAL (preview) */
+  .modal-backdrop{ position:fixed; inset:0; background:rgba(46,59,53,0.45); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1.5rem; z-index:300; opacity:0; visibility:hidden; transition:opacity .3s; }
+  .modal-backdrop.open{ opacity:1; visibility:visible; }
+  .modal{ background:var(--paper); border-radius:24px; max-width:780px; width:100%; max-height:88vh; overflow:auto; display:grid; grid-template-columns:1fr 1.15fr; position:relative; transform:scale(.94) translateY(14px); transition:transform .4s cubic-bezier(.22,1,.36,1); }
+  .modal-backdrop.open .modal{ transform:scale(1) translateY(0); }
+  .modal-cover{ position:relative; min-height:240px; padding:1.6rem; display:flex; flex-direction:column; justify-content:space-between; }
+  .modal-cover .cover-icon{ position:absolute; top:1.4rem; right:1.4rem; width:38px; height:38px; opacity:.4; }
+  .modal-cover .cover-no{ font-family:'Space Mono', monospace; font-size:.72rem; letter-spacing:.12em; opacity:.65; }
+  .modal-cover .cover-title{ font-family:'Fraunces', serif; font-weight:800; font-size:1.7rem; line-height:1.18; }
+  .modal-close{ position:absolute; top:1rem; right:1rem; width:34px; height:34px; border-radius:50%; background:rgba(255,255,255,.7); display:flex; align-items:center; justify-content:center; font-size:1.3rem; line-height:1; z-index:5; transition:background .2s, transform .2s; color:var(--ink); }
+  .modal-close:hover{ background:var(--paper); transform:rotate(90deg); }
+  .modal-details{ padding:1.8rem; display:flex; flex-direction:column; }
+  .modal-details .modal-author{ color:var(--ink-soft); font-size:.9rem; margin-bottom:.3rem; }
+  .modal-details h3{ font-family:'Fraunces', serif; font-weight:800; font-size:1.6rem; margin-bottom:.6rem; line-height:1.2; }
+  .modal-meta{ font-family:'Space Mono', monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.07em; color:var(--mint-deep); display:flex; gap:.8rem; margin-bottom:1rem; flex-wrap:wrap; }
+  .modal-meta span:nth-child(2){ color:var(--ink-soft); }
+  .modal-tabs{ display:flex; gap:.5rem; margin-bottom:1rem; border-bottom:1px solid var(--cream-deep); }
+  .modal-tab{ font-family:'Space Mono', monospace; font-size:.74rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700; padding:.5rem .2rem; color:var(--ink-soft); border-bottom:2px solid transparent; transition:color .2s, border-color .2s; }
+  .modal-tab.active{ color:var(--mint-deep); border-bottom-color:var(--mint-deep); }
+  .modal-panel{ color:var(--ink-soft); font-size:.95rem; flex:1; }
+  .modal-panel.sample{ font-family:'Fraunces', serif; font-size:1.02rem; color:var(--ink); line-height:1.75; }
+  .modal-panel[hidden]{ display:none; }
+  .modal-actions{ display:flex; gap:.7rem; margin-top:1.4rem; flex-wrap:wrap; }
+  .modal-actions .btn{ padding:.85rem 1.4rem; font-size:.88rem; }
+
+  /* READ FULL BTN */
+  .btn-read{ background:var(--mint-light); color:var(--mint-deep); border:1.5px solid var(--mint); border-radius:999px; padding:.85rem 1.4rem; font-size:.88rem; font-weight:700; transition:background .2s, color .2s; }
+  .btn-read:hover{ background:var(--mint); color:var(--ink); }
+
+  /* ADMIN PANEL */
+  .admin-backdrop{ position:fixed; inset:0; background:rgba(46,59,53,0.5); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; padding:1.5rem; z-index:500; opacity:0; visibility:hidden; transition:opacity .3s; }
+  .admin-backdrop.open{ opacity:1; visibility:visible; }
+  .admin-panel{ background:var(--paper); border-radius:24px; max-width:640px; width:100%; max-height:92vh; overflow-y:auto; position:relative; transform:scale(.94) translateY(14px); transition:transform .4s cubic-bezier(.22,1,.36,1); }
+  .admin-backdrop.open .admin-panel{ transform:scale(1) translateY(0); }
+  .admin-header{ padding:1.5rem 2rem; border-bottom:1px solid var(--cream-deep); display:flex; align-items:center; justify-content:space-between; }
+  .admin-header h2{ font-family:'Fraunces', serif; font-weight:800; font-size:1.4rem; }
+  .admin-form{ padding:1.8rem 2rem; display:flex; flex-direction:column; gap:1.2rem; }
+  .form-row{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .field{ display:flex; flex-direction:column; gap:.4rem; }
+  .field label{ font-family:'Space Mono', monospace; font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); }
+  .field input, .field select, .field textarea{ background:var(--cream); border:1.5px solid var(--cream-deep); border-radius:10px; padding:.75rem 1rem; font-size:.92rem; color:var(--ink); transition:border-color .2s; resize:vertical; }
+  .field input:focus, .field select:focus, .field textarea:focus{ border-color:var(--mint); outline:none; }
+  .field textarea{ min-height:90px; }
+  .field textarea.full-story{ min-height:180px; }
+  .field select option{ background:var(--paper); }
+  .form-actions{ display:flex; gap:.7rem; justify-content:flex-end; padding-top:.5rem; }
+  .admin-stories-list{ padding:0 2rem 2rem; }
+  .admin-stories-list h3{ font-family:'Space Mono', monospace; font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); margin-bottom:1rem; padding-top:1rem; border-top:1px solid var(--cream-deep); }
+  .admin-story-row{ display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.7rem 0; border-bottom:1px solid var(--cream-deep); }
+  .admin-story-row:last-child{ border-bottom:none; }
+  .asr-info .asr-title{ font-family:'Fraunces', serif; font-weight:700; font-size:.95rem; }
+  .asr-info .asr-meta{ font-family:'Space Mono', monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; color:var(--mint-deep); margin-top:.15rem; }
+  .asr-del{ font-family:'Space Mono', monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); transition:color .2s; }
+  .asr-del:hover{ color:#c0392b; }
+
+  .theme-presets{ display:grid; grid-template-columns:1fr 1fr; gap:.7rem; margin-bottom:.5rem; }
+  .theme-preset-card{ border:2px solid transparent; border-radius:12px; overflow:hidden; cursor:pointer; transition:border-color .2s, transform .2s; }
+  .theme-preset-card:hover{ transform:translateY(-2px); }
+  .theme-preset-card.active{ border-color:var(--mint-deep); }
+  .theme-preset-swatch{ height:52px; display:flex; }
+  .theme-preset-swatch span{ flex:1; }
+  .theme-preset-name{ font-family:'Space Mono',monospace; font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; padding:.5rem .7rem; background:var(--cream); color:var(--ink-soft); text-align:center; }
+  .theme-custom-grid{ display:flex; flex-direction:column; gap:.75rem; }
+  .color-row{ display:flex; align-items:center; justify-content:space-between; gap:.7rem; }
+  .color-row label{ font-size:.85rem; color:var(--ink-soft); flex:1; }
+  .color-row input[type=color]{ width:44px; height:32px; border:1.5px solid var(--cream-deep); border-radius:8px; cursor:pointer; padding:2px; background:var(--paper); }
+
+  /* CART */
+  .theme-overlay, .cart-overlay{ position:fixed; inset:0; background:rgba(46,59,53,.32); opacity:0; visibility:hidden; transition:opacity .35s; z-index:310; }
+  .theme-overlay.open, .cart-overlay.open{ opacity:1; visibility:visible; }
+  .theme-drawer{ position:fixed; top:0; left:0; height:100%; width:min(360px,92vw); background:var(--paper); box-shadow:16px 0 40px rgba(46,59,53,.12); transform:translateX(-100%); transition:transform .4s cubic-bezier(.22,1,.36,1); z-index:320; display:flex; flex-direction:column; }
+  .theme-drawer.open{ transform:translateX(0); }
+  .cart-drawer{ position:fixed; top:0; right:0; height:100%; width:min(400px,92vw); background:var(--paper); box-shadow:-16px 0 40px rgba(46,59,53,.12); transform:translateX(100%); transition:transform .4s cubic-bezier(.22,1,.36,1); z-index:320; display:flex; flex-direction:column; }
+  .cart-drawer.open{ transform:translateX(0); }
+  .cart-header{ display:flex; justify-content:space-between; align-items:center; padding:1.4rem 1.6rem; border-bottom:1px solid var(--cream-deep); }
+  .cart-header h3{ font-family:'Fraunces', serif; font-size:1.3rem; font-weight:800; }
+  .cart-items{ flex:1; overflow-y:auto; padding:1rem 1.6rem; display:flex; flex-direction:column; gap:1rem; }
+  .cart-item{ display:flex; gap:.9rem; align-items:flex-start; }
+  .cart-item-cover{ width:48px; height:60px; border-radius:8px; flex-shrink:0; }
+  .cart-item-info{ flex:1; }
+  .cart-item-info .ci-title{ font-family:'Fraunces', serif; font-weight:700; font-size:.95rem; line-height:1.25; }
+  .cart-item-info .ci-author{ font-size:.78rem; color:var(--ink-soft); margin-top:.15rem; }
+  .cart-item-row{ display:flex; justify-content:space-between; align-items:center; margin-top:.5rem; }
+  .ci-price{ font-family:'Space Mono', monospace; font-size:.85rem; font-weight:700; }
+  .ci-remove{ font-family:'Space Mono', monospace; font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-soft); transition:color .2s; }
+  .ci-remove:hover{ color:var(--honey-deep); }
+  .cart-empty{ text-align:center; padding:3rem 1rem; color:var(--ink-soft); }
+  .cart-empty .eyebrow{ display:block; margin-bottom:.6rem; }
+  .cart-footer{ padding:1.4rem 1.6rem; border-top:1px solid var(--cream-deep); }
+  .cart-total{ display:flex; justify-content:space-between; font-family:'Space Mono', monospace; font-weight:700; margin-bottom:1rem; font-size:1rem; }
+  .cart-footer .btn{ width:100%; justify-content:center; }
+  .cart-note{ font-size:.75rem; color:var(--ink-soft); text-align:center; margin-top:.7rem; }
+
+  /* TOAST */
+  .toast{ position:fixed; bottom:1.6rem; left:50%; transform:translate(-50%, 20px); background:var(--ink); color:var(--cream); font-size:.88rem; padding:.85rem 1.4rem; border-radius:999px; box-shadow:0 14px 30px rgba(46,59,53,.25); opacity:0; visibility:hidden; transition:opacity .3s, transform .3s; z-index:600; font-weight:500; white-space:nowrap; }
+  .toast.show{ opacity:1; visibility:visible; transform:translate(-50%, 0); }
+
+  /* FOOTER */
+  footer{ background:var(--ink); color:var(--cream); padding:3.5rem clamp(1.25rem,4vw,3rem) 2rem; margin-top:2rem; border-radius:32px 32px 0 0; }
+  .footer-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:3rem; margin-bottom:2.5rem; }
+  .footer-about .eyebrow{ color:var(--mint); display:block; margin-bottom:.7rem; }
+  .footer-about h3{ font-family:'Fraunces', serif; font-size:1.7rem; font-weight:700; margin-bottom:.8rem; max-width:22ch; }
+  .footer-about p{ color:#C9D6CF; font-size:.92rem; max-width:42ch; }
+  .newsletter h4{ font-family:'Space Mono', monospace; font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; margin-bottom:.9rem; color:var(--mint); }
+  .newsletter-form{ display:flex; gap:.5rem; flex-wrap:wrap; }
+  .newsletter-form input{ flex:1; min-width:160px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.15); border-radius:999px; padding:.8rem 1.2rem; color:var(--cream); font-size:.9rem; }
+  .newsletter-form input::placeholder{ color:#9BB0A6; }
+  .newsletter-form .btn-primary{ background:var(--mint); color:var(--ink); }
+  .newsletter-form .btn-primary:hover{ background:var(--mint-deep); color:var(--paper); }
+  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-top:1.6rem; border-top:1px solid rgba(255,255,255,.1); font-size:.8rem; color:#9BB0A6; }
+  .footer-socials{ display:flex; gap:1.2rem; }
+  .footer-socials a{ transition:color .2s; }
+  .footer-socials a:hover{ color:var(--mint); }
+
+  @media (max-width:900px){
+    .nav-links{ display:none; }
+    .search-box input{ width:90px; }
+    .hero{ grid-template-columns:1fr; padding-top:2rem; }
+    .hero-visual{ height:300px; order:-1; }
+    .stack-card{ width:190px; height:250px; }
+    .modal{ grid-template-columns:1fr; }
+    .modal-cover{ min-height:160px; }
+    .footer-grid{ grid-template-columns:1fr; gap:2rem; }
+    .form-row{ grid-template-columns:1fr; }
+    .reader-body{ padding:1.4rem 1.4rem 2rem; }
+  }
+  @media (max-width:520px){
+    .search-box{ display:none; }
+    .hero-text h1{ font-size:2.2rem; }
+    .admin-form{ padding:1.2rem; }
+    .admin-header{ padding:1.2rem; }
+    .admin-stories-list{ padding:0 1.2rem 1.5rem; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <a href="#" class="logo">
+    <svg class="logo-mark" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6a2 2 0 0 1 2-2h4.4l1.8 2H19a2 2 0 0 1 2 2v8.5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>
+    ShortBooks
+  </a>
+  <nav class="nav-links">
+    <a href="#browse">Browse</a>
+    <a href="#collections">Collections</a>
+    <a href="#about">About</a>
+  </nav>
+  <div class="nav-right">
+    <label class="search-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <input type="text" id="searchInput" placeholder="Search stories…" aria-label="Search stories">
+    </label>
+    <button class="admin-btn" id="themeBtn" style="background:var(--cream-deep);border-color:var(--cream-deep);color:var(--ink);">🎨 Theme</button>
+    <button class="admin-btn" id="adminBtn">+ Upload Story</button>
+    <button class="icon-btn" id="cartBtn" aria-label="Open cart" aria-haspopup="dialog">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2 3h2l2.6 12.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6L22 7H6"/></svg>
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="eyebrow">A reading room by Meera Iyer</span>
+    <h1>Stories you can finish before your <em>tea</em> gets cold.</h1>
+    <p>A small, hand-tended catalog of short fiction — sorted onto shelves by genre and into drawers by mood. New stories go up most weeks, and every cover is something I made myself.</p>
+    <div class="hero-actions">
+      <a href="#browse" class="btn btn-primary">Browse the shelves</a>
+      <button class="btn btn-ghost" onclick="openModal(2)">Today's pick →</button>
+    </div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="stack-card c1"></div>
+    <div class="stack-card c2"></div>
+    <div class="stack-card c3">
+      <div>
+        <span class="stamp">Admin's pick</span>
+        <span class="stack-no">No. 002 · Slice of Life</span>
+        <div class="stack-title">Borrowed Umbrellas</div>
+      </div>
+      <span class="stack-meta">9 min read · $1.49</span>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section id="browse" class="shelf-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Browse</span>
+        <h2>Pick a shelf</h2>
+        <p>Every shelf holds one genre — flip through to find whatever mood you're in.</p>
+      </div>
+      <div class="folder-tabs" id="genreTabs"></div>
+      <div class="folder-content">
+        <div class="story-grid" id="genreGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="collections" class="shelf-section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Collections</span>
+        <h2>Curated drawers</h2>
+        <p>Hand-picked groupings I put together myself — perfect for a rainy afternoon or a five-minute break.</p>
+      </div>
+      <div class="ribbon-tabs" id="collectionTabs"></div>
+      <div class="ribbon-content">
+        <div class="story-grid" id="collectionGrid"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="about">
+  <div class="wrap" style="padding:0;">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <span class="eyebrow">About this shop</span>
+        <h3>Every story here is written, edited and shelved by one person — me.</h3>
+        <p>ShortBooks is a one-person catalog of short fiction. There's no shipping and no waiting — stories deliver instantly to any device, anywhere in the world, the moment you buy them.</p>
+      </div>
+      <div class="newsletter">
+        <h4>Get a new story by email</h4>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); showToast('Thanks — you\'ll hear from me soon 🌿');">
+          <input type="email" placeholder="you@example.com" required aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 ShortBooks. Stories written and published by Meera Iyer.</span>
+      <div class="footer-socials">
+        <a href="#">Instagram</a>
+        <a href="#">Newsletter</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- STORY PREVIEW MODAL -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+    <div class="modal-cover" id="modalCover"></div>
+    <div class="modal-details">
+      <div class="modal-author" id="modalAuthor"></div>
+      <h3 id="modalTitle"></h3>
+      <div class="modal-meta" id="modalMeta"></div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-panel="details">Details</button>
+        <button class="modal-tab" data-panel="sample">Read sample</button>
+      </div>
+      <div class="modal-panel details" id="modalDetails"></div>
+      <div class="modal-panel sample" id="modalSample" hidden></div>
+      <div class="modal-actions" id="modalActions"></div>
+    </div>
+  </div>
+</div>
+
+<!-- FULL STORY READER -->
+<div class="reader-backdrop" id="readerBackdrop">
+  <div class="reader-modal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-header">
+      <div class="reader-header-info">
+        <div class="reader-label" id="readerLabel"></div>
+        <div class="reader-htitle" id="readerTitle"></div>
+      </div>
+      <button class="reader-close" id="readerClose" aria-label="Close reader">×</button>
+    </div>
+    <div class="reader-body" id="readerBody"></div>
+  </div>
+</div>
+
+<!-- ADMIN UPLOAD PANEL -->
+<div class="admin-backdrop" id="adminBackdrop">
+  <div class="admin-panel" role="dialog" aria-modal="true" aria-label="Upload a story">
+    <div class="admin-header">
+      <h2>Upload a Story</h2>
+      <button class="modal-close" id="adminClose" style="position:static; background:var(--cream-deep);">×</button>
+    </div>
+    <form class="admin-form" id="uploadForm" onsubmit="handleUpload(event)">
+      <div class="field">
+        <label for="f-title">Story Title *</label>
+        <input id="f-title" type="text" placeholder="e.g. The Blue Door" required>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-author">Author *</label>
+          <input id="f-author" type="text" placeholder="Meera Iyer" required>
+        </div>
+        <div class="field">
+          <label for="f-genre">Genre *</label>
+          <select id="f-genre" required>
+            <option value="">— pick one —</option>
+            <option value="romance">Romance</option>
+            <option value="mystery">Mystery</option>
+            <option value="fantasy">Fantasy</option>
+            <option value="scifi">Sci-Fi</option>
+            <option value="slice">Slice of Life</option>
+            <option value="horror">Horror</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-price">Price (USD) *</label>
+          <input id="f-price" type="number" min="0.49" step="0.50" placeholder="1.99" required>
+        </div>
+        <div class="field">
+          <label for="f-read">Read Time *</label>
+          <input id="f-read" type="text" placeholder="e.g. 12 min" required>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-collections">Collections (optional, comma-separated)</label>
+        <input id="f-collections" type="text" placeholder="editors, monsoon, fivemin, new">
+      </div>
+      <div class="field">
+        <label for="f-blurb">Short Blurb * (shown on card)</label>
+        <textarea id="f-blurb" placeholder="A one or two sentence teaser…" required></textarea>
+      </div>
+      <div class="field">
+        <label for="f-full">Full Story * (readers will see this after clicking "Read Full Story")</label>
+        <textarea id="f-full" class="full-story" placeholder="Paste or type your complete story here…" required></textarea>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" onclick="closeAdmin()">Cancel</button>
+        <button type="submit" class="btn btn-primary">Add to Shelf</button>
+      </div>
+    </form>
+    <div class="admin-stories-list" id="adminStoriesList"></div>
+  </div>
+</div>
+
+<!-- THEME PANEL -->
+<div class="theme-overlay" id="themeOverlay"></div>
+<aside class="theme-drawer" id="themeDrawer" role="dialog" aria-label="Customize theme">
+  <div class="cart-header">
+    <h3>Customise Theme</h3>
+    <button class="modal-close" id="themeClose" aria-label="Close theme panel" style="position:static;background:var(--cream-deep);">×</button>
+  </div>
+  <div style="padding:1.2rem 1.6rem;overflow-y:auto;flex:1;">
+    <p style="font-family:'Space Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin-bottom:.9rem;">Preset Palettes</p>
+    <div class="theme-presets" id="themePresets"></div>
+    <p style="font-family:'Space Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);margin:1.4rem 0 .9rem;">Custom Colors</p>
+    <div class="theme-custom-grid" id="themeCustomGrid"></div>
+    <div style="display:flex;gap:.7rem;margin-top:1.4rem;">
+      <button class="btn btn-primary" style="flex:1;justify-content:center;" onclick="applyCustomTheme()">Apply</button>
+      <button class="btn btn-ghost" style="flex:1;justify-content:center;" onclick="resetTheme()">Reset</button>
+    </div>
+  </div>
+</aside>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Shopping cart">
+  <div class="cart-header">
+    <h3>Your cart</h3>
+    <button class="modal-close" id="cartClose" aria-label="Close cart" style="position:static; background:var(--cream-deep);">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ DATA ============ */
+const ICONS = {
+  romance: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7.2-4.4-9.6-9C.9 8.4 3.2 5 6.6 5 9 5 11 6.5 12 8c1-1.5 3-3 5.4-3 3.4 0 5.7 3.4 4.2 7-2.4 4.6-9.6 9-9.6 9z"/></svg>',
+  mystery: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l5.5 5.5"/></svg>',
+  fantasy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/></svg>',
+  scifi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(35 12 12)"/></svg>',
+  slice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c8 0 14-6 14-14C11 5 5 11 5 19z"/><path d="M5 19c0-4.5 2-8.5 6.5-10.5"/></svg>',
+  horror: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>'
+};
+
+const GENRES = [
+  {key:'all', label:'All shelves'},
+  {key:'romance', label:'Romance'},
+  {key:'mystery', label:'Mystery'},
+  {key:'fantasy', label:'Fantasy'},
+  {key:'scifi', label:'Sci-Fi'},
+  {key:'slice', label:'Slice of Life'},
+  {key:'horror', label:'Horror'}
+];
+
+const COLLECTIONS = [
+  {key:'editors', label:"Editor's Picks"},
+  {key:'monsoon', label:'Monsoon Reads'},
+  {key:'fivemin', label:'5-Minute Reads'},
+  {key:'new', label:'New Arrivals'}
+];
+
+// Built-in stories
+const BASE_STORIES = [
+  {
+    id:1, title:"The Last Train to Almora", author:"Meera Iyer", genre:"romance", genreLabel:"Romance",
+    collections:["editors","monsoon"], readTime:"18 min", price:2.49, no:"No. 014",
+    blurb:"Two strangers, one delayed train, and a night neither of them planned to remember this fondly.",
+    sample:"The rain had been falling on Howrah platform for six hours when Aanya finally gave up her window seat to the stranger with the broken umbrella. He thanked her in a language she almost recognised, then spent the next four hours trying to guess hers. By Kanpur, they had stopped guessing and started talking — about the jobs they'd quit, the cities they were both running from, and whether the chai really did taste better after midnight.",
+    fullStory:"The rain had been falling on Howrah platform for six hours when Aanya finally gave up her window seat to the stranger with the broken umbrella.\n\nHe thanked her in a language she almost recognised, then spent the next four hours trying to guess hers. By Kanpur, they had stopped guessing and started talking — about the jobs they'd quit, the cities they were both running from, and whether the chai really did taste better after midnight.\n\nHis name was Rohan. He was going to Almora to close up his father's old printing shop, which had last printed anything in 2003 and had since been quietly filling with dust and outdated typefaces and a single potted cactus that had outlived everything.\n\nAanya was going nowhere in particular, which was the honest version of saying she had got on the first train that left before nine.\n\nBy Lucknow, the rain had stopped and the compartment had gone quiet, everyone asleep except the two of them and a very small child who was sitting up watching them with the unblinking patience of someone who had already learned that adults did interesting things only when they thought no one was watching.\n\nAt Bareilly, Rohan bought two cups of chai from the platform vendor and passed one through the window without asking if she wanted it.\n\nAt Kathgodam, they ran out of things to confess and started making them up instead.\n\nThe mountains appeared at dawn, sudden and enormous, the way important things tend to, without announcement.\n\n\"I'm going to miss the ten o'clock bus,\" Rohan said, not looking away from the window.\n\n\"There's always the noon one,\" Aanya said.\n\nThey both kept looking at the mountains. The small child finally went to sleep, curled into a C, apparently satisfied with what it had seen.\n\nShe never did take the bus back."
+  },
+  {
+    id:2, title:"Borrowed Umbrellas", author:"Meera Iyer", genre:"slice", genreLabel:"Slice of Life",
+    collections:["fivemin","monsoon","new"], readTime:"9 min", price:1.49, no:"No. 002",
+    blurb:"A city of borrowed umbrellas connects seven strangers on the wettest day of the year.",
+    sample:"By noon, the city had given up fourteen umbrellas to the wind, and Pooja's stall outside the metro station had collected eleven of them — broken-spoked, inside-out, abandoned mid-stride. She fixed what she could and leaned the rest against the railing with a chalk sign: TAKE ONE, LEAVE ONE LATER. Nobody ever brought one back the same day. But by evening, there were always exactly as many as there had been that morning.",
+    fullStory:"By noon, the city had given up fourteen umbrellas to the wind, and Pooja's stall outside the metro station had collected eleven of them — broken-spoked, inside-out, abandoned mid-stride.\n\nShe fixed what she could and leaned the rest against the railing with a chalk sign: TAKE ONE, LEAVE ONE LATER.\n\nNobody ever brought one back the same day. But by evening, there were always exactly as many as there had been that morning.\n\nThe first one went to a man in a grey suit who stood in the doorway for four full minutes, watching the rain the way a person watches something they have decided not to fight anymore. He took the yellow one, said nothing, walked into the street as if he had somewhere important to be.\n\nThe second went to a girl of about nine who had been standing under the awning eating a samosa with great concentration. She took the red one with the bent spoke, announced it was fine, and left at a run.\n\nBy three o'clock, Pooja had given out six and taken in nine. The arithmetic didn't work, which she had learned long ago was the only kind of arithmetic the city ever offered.\n\nThe last one of the day went to an old woman who didn't take it so much as simply begin holding it without explanation. She stood at the stall for a while looking at the rain, then at Pooja, then at the rain again.\n\n\"Your mother teach you this?\" she said.\n\n\"No,\" said Pooja.\n\nThe old woman nodded as if that was the better answer, opened the umbrella, and walked into the evening.\n\nWhen the stall closed, there were eleven umbrellas again, which was more than Pooja had started with and fewer than she had lent, and she had long since stopped trying to make the numbers match."
+  },
+  {
+    id:3, title:"The Cartographer's Daughter", author:"Meera Iyer", genre:"fantasy", genreLabel:"Fantasy",
+    collections:["editors"], readTime:"25 min", price:3.49, no:"No. 031",
+    blurb:"She inherits her father's maps — and the kingdoms that haven't been finished yet.",
+    sample:"Her father's last map showed three kingdoms that did not exist yet, drawn in ink that was still faintly wet forty years after his death. Tamsin had inherited the workshop, the brass instruments, and a coastline that kept redrawing itself overnight. The cartographers' guild called it an inheritance. Tamsin called it a deadline. Somewhere past the western border, a kingdom was waiting to be finished — and it was, by all accounts, getting impatient.",
+    fullStory:"Her father's last map showed three kingdoms that did not exist yet, drawn in ink that was still faintly wet forty years after his death.\n\nTamsin had inherited the workshop, the brass instruments, and a coastline that kept redrawing itself overnight. The cartographers' guild called it an inheritance. Tamsin called it a deadline. Somewhere past the western border, a kingdom was waiting to be finished — and it was, by all accounts, getting impatient.\n\nThe first sign was the compass. It had always pointed north, reliable as any compass, until one Tuesday morning when it began pointing west with a firmness that suggested this was not a malfunction but an opinion.\n\nThe second sign was the ink. Her father's notes said the blue ink in the third jar should never be used for anything that did not already exist. Tamsin, who had run out of the regular blue, used it anyway to label a river she had named after herself. By morning, the label had moved two inches east and changed the spelling.\n\nBy the third week, she stopped sleeping in the workshop.\n\nThe guild master came in October and stood in front of the unfinished western kingdom for a long time.\n\n\"Your father made seventeen maps in his career,\" he said at last.\n\n\"Eighteen,\" Tamsin said. \"He was working on the eighteenth when he died.\"\n\n\"The eighteenth is not finished.\"\n\n\"I know,\" she said. \"That's the problem.\"\n\nShe finished it the following March, in one long night, with the third jar of ink and the compass pointing west and the feeling that something on the other side of the border was watching the pen move and, for the first time in forty years, beginning to breathe."
+  },
+  {
+    id:4, title:"Static on Channel Seven", author:"Meera Iyer", genre:"scifi", genreLabel:"Sci-Fi",
+    collections:["new"], readTime:"15 min", price:2.99, no:"No. 019",
+    blurb:"Every night the broadcast cuts to eleven seconds of static. Tonight, it says his name.",
+    sample:"Every night at 2:14, Channel Seven cut to static — eleven seconds of grey noise between the infomercials and the test pattern, same as it had for thirty years. Dev had grown up falling asleep to it. He'd timed it once, out of boredom, and found it was always exactly eleven seconds. Never ten. Never twelve. Then one night, at 2:14, the static said his name.",
+    fullStory:"Every night at 2:14, Channel Seven cut to static — eleven seconds of grey noise between the infomercials and the test pattern, same as it had for thirty years.\n\nDev had grown up falling asleep to it. He'd timed it once, out of boredom, and found it was always exactly eleven seconds. Never ten. Never twelve.\n\nThen one night, at 2:14, the static said his name.\n\nHe assumed he had been dreaming. This was a reasonable assumption. He turned off the television and went to sleep and did not think about it until the following Tuesday, when it happened again.\n\nThis time he was sitting up. This time the television was on because he was watching it. He heard his name in the static the way you hear a voice in rain — not the shape of it so much as the specific direction, the specific intention.\n\nHe began recording it.\n\nBy the fourth week he had forty-four recordings and no explanation and a strong conviction that he should not tell anyone about this, which he recognised as the first symptom of either insight or breakdown, and could not determine which.\n\nThe station's technical director was a woman called Ms. Osei who had worked there for nineteen years and had the careful eyes of someone who had seen the equipment do strange things and had learned not to encourage it by acknowledging the strangeness.\n\nDev played her the recording. She listened without speaking.\n\n\"That equipment,\" she said at last, \"has been broadcasting that segment since 1993. We've never adjusted the timing. We don't know who programmed it in. We don't know what it is.\"\n\n\"It says my name,\" Dev said.\n\n\"The human brain,\" she said, not unkindly, \"is extremely good at finding patterns.\"\n\nBut she copied the file before he left, and he noticed she did not throw away the copy."
+  },
+  {
+    id:5, title:"Mrs. Krishnan's Garden", author:"Meera Iyer", genre:"mystery", genreLabel:"Mystery",
+    collections:["editors"], readTime:"20 min", price:2.99, no:"No. 023",
+    blurb:"The roses bloom every year on the same date her husband disappeared. Nobody else thinks that's strange.",
+    sample:"The roses bloomed on the fourteenth of March, every year, without fail — the same week Mr. Krishnan had gone out for cigarettes and never come home. The neighbours called it devotion. The new constable, going through old case files on a slow Tuesday, called it a pattern. Eleven years of flowers, eleven years of the same date, and nobody had ever asked Mrs. Krishnan what, exactly, she was burying under them.",
+    fullStory:"The roses bloomed on the fourteenth of March, every year, without fail — the same week Mr. Krishnan had gone out for cigarettes and never come home.\n\nThe neighbours called it devotion. The new constable, going through old case files on a slow Tuesday, called it a pattern. Eleven years of flowers, eleven years of the same date, and nobody had ever asked Mrs. Krishnan what, exactly, she was burying under them.\n\nThe constable's name was Fatima. She had been transferred from the city three months ago, which was long enough to learn that the town had a very specific kind of not-noticing — the kind that had to be practised, deliberately, over many years.\n\nShe knocked on Mrs. Krishnan's door on the fifteenth of March, the day after the roses bloomed.\n\nMrs. Krishnan was a small, precise woman in her late sixties who made tea without being asked and sat down across the table as if she had been waiting for this particular visitor for a specific length of time.\n\n\"You've read the file,\" she said.\n\n\"Yes.\"\n\n\"They wrote it wrong.\" She folded her hands around her cup. \"He didn't go out for cigarettes. He didn't smoke. He went to the bank. He was going to withdraw forty thousand rupees, which was more than we had in any account, which means someone had put it there for him, which means he had been planning to leave for longer than I knew.\"\n\nFatima put down her pen.\n\n\"He didn't disappear,\" Mrs. Krishnan said. \"He left. There's a difference. I planted the roses so I'd have something to tend on the days I was most tempted to look for him.\"\n\nShe stood and refilled the tea, with the particular efficiency of someone who had decided, once, what the story was, and had not changed her mind since.\n\n\"The garden is very good now,\" she said. \"He did me a favour, in a way.\""
+  },
+  {
+    id:6, title:"The House That Counted Sundays", author:"Meera Iyer", genre:"horror", genreLabel:"Horror",
+    collections:["new"], readTime:"17 min", price:2.49, no:"No. 027",
+    blurb:"The hallway calendar is always one Sunday behind — except it's starting to know what happens next.",
+    sample:"The calendar in the hallway of 14 Birch Lane had not been touched since the previous tenants left, yet every Monday morning it was one Sunday behind. The new family laughed about it for the first two weeks. By the third, they had stopped opening the hallway door after dark — because the calendar had started marking days that, as far as anyone could tell, had not happened yet.",
+    fullStory:"The calendar in the hallway of 14 Birch Lane had not been touched since the previous tenants left, yet every Monday morning it was one Sunday behind.\n\nThe new family laughed about it for the first two weeks. By the third, they had stopped opening the hallway door after dark — because the calendar had started marking days that, as far as anyone could tell, had not happened yet.\n\nThe first marked day was a Thursday circled in red. Nothing happened that Thursday, which was a relief, until the following Thursday when the boiler failed at the same hour the circle had indicated.\n\nMrs. Holt told her husband to take the calendar down.\n\nThe calendar was not on the wall in the morning.\n\nIt was on the kitchen table, open to a week they had not reached, with a Tuesday underlined twice.\n\nMr. Holt told his wife it must have fallen.\n\nThe children had begun telling each other, in that careful way children have of deciding what is real, that the house was counting.\n\n\"Counting what?\" their mother asked.\n\n\"Sundays,\" the older one said. \"It doesn't like when a Sunday goes by.\"\n\n\"Sundays are the same as any day,\" she said.\n\nBut she had noticed that the house was quietest on Sundays, with a quality of listening to it, the way a room goes quiet when something in it is paying very close attention.\n\nOn the Tuesday that had been underlined twice, nothing happened until evening, when they found the calendar back in the hallway, turned to a page that should have been three months away, with a date marked that none of them would let themselves read.\n\nThey were in a hotel by Wednesday.\n\nThe calendar, the letting agent would later confirm, had been there when the house was built. Nobody knew who had put it up. The previous tenants had not mentioned it in their references, which was, in retrospect, its own kind of answer."
+  },
+  {
+    id:7, title:"Two Cups, No Sugar", author:"Meera Iyer", genre:"romance", genreLabel:"Romance",
+    collections:["fivemin"], readTime:"8 min", price:1.49, no:"No. 005",
+    blurb:"A barista learns a regular's order by heart, long before she learns his name.",
+    sample:"He came in every morning at 8:04, ordered a flat white, no sugar, and sat by the window with a paperback he never seemed to finish. Layla learned his order before she learned his name — learned the way he tapped the counter twice when he was thinking, the books he abandoned at page sixty, the days he ordered two cups and drank them both alone. It took her four months to ask about the second cup. It took him four seconds to put it down.",
+    fullStory:"He came in every morning at 8:04, ordered a flat white, no sugar, and sat by the window with a paperback he never seemed to finish.\n\nLayla learned his order before she learned his name — learned the way he tapped the counter twice when he was thinking, the books he abandoned at page sixty, the days he ordered two cups and drank them both alone.\n\nIt took her four months to ask about the second cup. It took him four seconds to put it down.\n\n\"For my sister,\" he said. \"She used to meet me here on Wednesdays. She moved to Edinburgh in February.\"\n\n\"Still ordering it though,\" Layla said.\n\n\"Force of habit.\"\n\n\"Or not wanting to stop.\"\n\nHe looked at her as if she had said something in a language he recognised but hadn't heard in a while. She put the second cup in front of him anyway. He didn't send it back.\n\nThe following Wednesday he came at 8:04 and ordered two flat whites and a croissant, which was new.\n\n\"Who's the croissant for?\" Layla asked.\n\n\"That depends,\" he said, \"on whether you have a break in the next ten minutes.\"\n\nShe did.\n\nHis name was Tom. The paperbacks he abandoned at page sixty were the ones he'd already decided he loved — he couldn't bear to have them end. He'd been eating the croissant alone for four months before it occurred to him to ask.\n\n\"Force of habit,\" she said.\n\n\"Or not wanting to stop,\" he said back, and watched her smile the way people watch something they intend to remember."
+  },
+  {
+    id:8, title:"Signal Lost", author:"Meera Iyer", genre:"scifi", genreLabel:"Sci-Fi",
+    collections:["fivemin","new"], readTime:"11 min", price:1.99, no:"No. 012",
+    blurb:"The lighthouse keeper's last message wasn't a distress call. It was an apology.",
+    sample:"The last transmission from the Kemmuru Point lighthouse wasn't a distress call. The coast guard had expected static, or silence, or the usual storm-garbled mayday. What they got, recorded at 4:58 a.m. and looping every six hours since, was a man's voice, very calm, saying: I'm sorry it took me this long to say so. Nobody at the station recognised the voice. The lighthouse had been automated for eleven years.",
+    fullStory:"The last transmission from the Kemmuru Point lighthouse wasn't a distress call.\n\nThe coast guard had expected static, or silence, or the usual storm-garbled mayday. What they got, recorded at 4:58 a.m. and looping every six hours since, was a man's voice, very calm, saying: I'm sorry it took me this long to say so.\n\nNobody at the station recognised the voice. The lighthouse had been automated for eleven years.\n\nThe duty officer, whose name was Lieutenant Ghosh and who had been in the service for twenty-two years and had heard every kind of anomalous transmission, played the recording four times before filing the incident report. On the fifth play, she noticed the voice wasn't speaking into a microphone. It was speaking into a room, to someone in the room, and the transmission equipment had simply been left on.\n\nThere was nobody at the lighthouse when they arrived. The equipment was on, as reported. The voice on the recording was not on any database. The apology — I'm sorry it took me this long to say so — was complete, in the way a letter is complete: one clear thought, delivered at last, after whatever years of not delivering it.\n\nGhosh submitted the report. The lighthouse was checked, serviced, and the transmission equipment was found to be functioning normally, which was the official language for: we don't know what made it do that.\n\nShe kept a copy of the recording. Not because it was evidence of anything she could name, but because whoever had finally said it, after however long — they had sounded, she thought, like someone who had been waiting to say it for a very long time, and was not sorry at all, in the end, that they had."
+  }
+];
+
+// Custom stories added via the upload panel (persisted in sessionStorage)
+let customStories = [];
+try {
+  const saved = sessionStorage.getItem('shortbooks_custom');
+  if (saved) customStories = JSON.parse(saved);
+} catch(e){}
+
+function saveCustomStories(){ try{ sessionStorage.setItem('shortbooks_custom', JSON.stringify(customStories)); }catch(e){} }
+function allStories(){ return [...BASE_STORIES, ...customStories]; }
+
+/* STATE */
+let activeGenre = 'all';
+let activeCollection = 'editors';
+let searchQuery = '';
+const cart = {};
+
+/* HELPERS */
+const fmt = p => '$' + Number(p).toFixed(2);
+const genreLabel = g => ({romance:'Romance',mystery:'Mystery',fantasy:'Fantasy',scifi:'Sci-Fi',slice:'Slice of Life',horror:'Horror'}[g] || g);
+
+function coverHTML(story, big){
+  const s = big ? '38' : '26';
+  return `<div class="story-cover cover--${story.genre}">
+    <div class="cover-icon" style="width:${s}px;height:${s}px;">${ICONS[story.genre]||''}</div>
+    <div class="cover-no">${story.no||''} · ${story.genreLabel}</div>
+    <div class="cover-title">${story.title}</div>
+  </div>`;
+}
+
+function cardHTML(story, index){
+  return `<article class="story-card" data-id="${story.id}" data-title="${story.title.toLowerCase()}" style="transition-delay:${index*45}ms" onclick="openModal(${story.id})">
+    ${coverHTML(story, false)}
+    <div class="story-body">
+      <div class="story-meta"><span>${story.readTime} read</span><span>${story.genreLabel}</span></div>
+      <p class="story-blurb">${story.blurb}</p>
+      <div class="story-footer">
+        <span class="story-price">${fmt(story.price)}</span>
+        <button class="add-btn" onclick="event.stopPropagation(); addToCart(${story.id})">Add to cart</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+/* RENDER TABS + GRIDS */
+function renderTabs(){
+  const gt = document.getElementById('genreTabs');
+  gt.innerHTML = GENRES.map(g =>
+    `<button class="folder-tab${g.key===activeGenre?' active':''}" data-genre="${g.key}">${g.label}</button>`
+  ).join('');
+  gt.querySelectorAll('.folder-tab').forEach(btn => btn.addEventListener('click', ()=> switchFilter('genre', btn.dataset.genre)));
+
+  const ct = document.getElementById('collectionTabs');
+  ct.innerHTML = COLLECTIONS.map(c =>
+    `<button class="ribbon-tab${c.key===activeCollection?' active':''}" data-collection="${c.key}">${c.label}</button>`
+  ).join('');
+  ct.querySelectorAll('.ribbon-tab').forEach(btn => btn.addEventListener('click', ()=> switchFilter('collection', btn.dataset.collection)));
+}
+
+function getGenreList(){ return activeGenre==='all' ? allStories() : allStories().filter(s=>s.genre===activeGenre); }
+function getCollectionList(){ return allStories().filter(s=>s.collections && s.collections.includes(activeCollection)); }
+
+function renderGrid(gridId, list){
+  const grid = document.getElementById(gridId);
+  grid.innerHTML = list.length===0
+    ? `<div class="empty-state">No stories on this shelf yet — check back soon</div>`
+    : list.map((s,i)=>cardHTML(s,i)).join('');
+  applySearch();
+  requestAnimationFrame(()=> grid.classList.remove('is-switching'));
+}
+
+function switchFilter(type, key){
+  if(type==='genre'){
+    if(key===activeGenre) return;
+    activeGenre = key;
+    document.querySelectorAll('#genreTabs .folder-tab').forEach(b=> b.classList.toggle('active', b.dataset.genre===key));
+    const grid = document.getElementById('genreGrid');
+    grid.classList.add('is-switching');
+    setTimeout(()=> renderGrid('genreGrid', getGenreList()), 220);
+  } else {
+    if(key===activeCollection) return;
+    activeCollection = key;
+    document.querySelectorAll('#collectionTabs .ribbon-tab').forEach(b=> b.classList.toggle('active', b.dataset.collection===key));
+    const grid = document.getElementById('collectionGrid');
+    grid.classList.add('is-switching');
+    setTimeout(()=> renderGrid('collectionGrid', getCollectionList()), 220);
+  }
+}
+
+/* SEARCH */
+function applySearch(){
+  const q = searchQuery.trim().toLowerCase();
+  document.querySelectorAll('.story-card').forEach(card=>{
+    const match = !q || card.dataset.title.includes(q);
+    card.style.display = match ? '' : 'none';
+  });
+  ['genreGrid','collectionGrid'].forEach(id=>{
+    const grid = document.getElementById(id);
+    const visible = [...grid.querySelectorAll('.story-card')].some(c=>c.style.display!=='none');
+    let note = grid.querySelector('.search-empty');
+    if(!visible && grid.querySelector('.story-card')){
+      if(!note){ note = document.createElement('div'); note.className='empty-state search-empty'; note.textContent='No stories match your search'; grid.appendChild(note); }
+    } else if(note){ note.remove(); }
+  });
+}
+document.getElementById('searchInput').addEventListener('input', e=>{ searchQuery=e.target.value; applySearch(); });
+
+/* MODAL (PREVIEW) */
+function openModal(id){
+  const s = allStories().find(x=>x.id===id);
+  document.getElementById('modalCover').innerHTML = coverHTML(s, true);
+  document.getElementById('modalAuthor').textContent = 'by ' + s.author;
+  document.getElementById('modalTitle').textContent = s.title;
+  document.getElementById('modalMeta').innerHTML = `<span>${s.readTime} read</span><span>${s.genreLabel} · ${fmt(s.price)}</span>`;
+  document.getElementById('modalDetails').textContent = s.blurb + ' A short story from the ' + s.genreLabel + ' shelf, written and shelved by ' + s.author + '. Reads instantly on any device, anywhere in the world.';
+  document.getElementById('modalSample').textContent = s.sample;
+
+  // Actions: Read Full Story + Add to cart + Keep browsing
+  document.getElementById('modalActions').innerHTML = `
+    <button class="btn-read" onclick="openReader(${s.id}); closeModal();">Read Full Story</button>
+    <button class="btn btn-primary" onclick="addToCart(${s.id})">Add to cart</button>
+    <button class="btn btn-ghost" onclick="closeModal()">Keep browsing</button>`;
+
+  document.querySelectorAll('.modal-tab').forEach(t=>t.classList.toggle('active', t.dataset.panel==='details'));
+  document.getElementById('modalDetails').hidden = false;
+  document.getElementById('modalSample').hidden = true;
+  document.getElementById('modalBackdrop').classList.add('open');
+}
+function closeModal(){ document.getElementById('modalBackdrop').classList.remove('open'); }
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalBackdrop').addEventListener('click', e=>{ if(e.target.id==='modalBackdrop') closeModal(); });
+document.querySelectorAll('.modal-tab').forEach(tab=>{
+  tab.addEventListener('click', ()=>{
+    document.querySelectorAll('.modal-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('modalDetails').hidden = tab.dataset.panel!=='details';
+    document.getElementById('modalSample').hidden = tab.dataset.panel!=='sample';
+  });
+});
+
+/* FULL STORY READER */
+function openReader(id){
+  const s = allStories().find(x=>x.id===id);
+  document.getElementById('readerLabel').textContent = s.no ? `${s.no} · ${s.genreLabel}` : s.genreLabel;
+  document.getElementById('readerTitle').textContent = s.title;
+
+  const body = document.getElementById('readerBody');
+  const fullText = s.fullStory || s.sample || s.blurb;
+  body.innerHTML = fullText.split('\n\n').filter(p=>p.trim()).map(p=>`<p>${p.trim()}</p>`).join('');
+
+  // Add footer actions inside reader
+  const actions = document.createElement('div');
+  actions.className = 'reader-actions';
+  actions.innerHTML = `<button class="btn btn-primary" onclick="addToCart(${s.id}); closeReader()">Add to cart — ${fmt(s.price)}</button><button class="btn btn-ghost" onclick="closeReader()">Close</button>`;
+  body.appendChild(actions);
+
+  document.getElementById('readerBackdrop').classList.add('open');
+}
+function closeReader(){ document.getElementById('readerBackdrop').classList.remove('open'); }
+document.getElementById('readerClose').addEventListener('click', closeReader);
+document.getElementById('readerBackdrop').addEventListener('click', e=>{ if(e.target.id==='readerBackdrop') closeReader(); });
+
+/* ADMIN PANEL */
+function openAdmin(){
+  renderAdminList();
+  document.getElementById('adminBackdrop').classList.add('open');
+}
+function closeAdmin(){ document.getElementById('adminBackdrop').classList.remove('open'); }
+document.getElementById('adminBtn').addEventListener('click', openAdmin);
+document.getElementById('adminClose').addEventListener('click', closeAdmin);
+document.getElementById('adminBackdrop').addEventListener('click', e=>{ if(e.target.id==='adminBackdrop') closeAdmin(); });
+
+function handleUpload(e){
+  e.preventDefault();
+  const title = document.getElementById('f-title').value.trim();
+  const author = document.getElementById('f-author').value.trim();
+  const genre = document.getElementById('f-genre').value;
+  const price = parseFloat(document.getElementById('f-price').value);
+  const readTime = document.getElementById('f-read').value.trim();
+  const collectionsRaw = document.getElementById('f-collections').value.trim();
+  const blurb = document.getElementById('f-blurb').value.trim();
+  const fullStory = document.getElementById('f-full').value.trim();
+
+  const collections = collectionsRaw ? collectionsRaw.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean) : [];
+  const id = Date.now();
+  const no = 'No. ' + String(BASE_STORIES.length + customStories.length + 1).padStart(3, '0');
+
+  const story = { id, title, author, genre, genreLabel: genreLabel(genre), collections, readTime, price, no, blurb, sample: fullStory.slice(0, 500) + (fullStory.length > 500 ? '…' : ''), fullStory };
+  customStories.push(story);
+  saveCustomStories();
+
+  document.getElementById('uploadForm').reset();
+  renderAdminList();
+  renderTabs();
+  renderGrid('genreGrid', getGenreList());
+  renderGrid('collectionGrid', getCollectionList());
+  showToast(`"${title}" added to the shelf ✓`);
+}
+
+function deleteCustomStory(id){
+  customStories = customStories.filter(s=>s.id!==id);
+  saveCustomStories();
+  renderAdminList();
+  renderGrid('genreGrid', getGenreList());
+  renderGrid('collectionGrid', getCollectionList());
+  showToast('Story removed from shelf');
+}
+
+function renderAdminList(){
+  const el = document.getElementById('adminStoriesList');
+  if(customStories.length===0){ el.innerHTML=''; return; }
+  el.innerHTML = `<h3>Your uploaded stories (${customStories.length})</h3>` +
+    customStories.map(s=>`
+      <div class="admin-story-row">
+        <div class="asr-info">
+          <div class="asr-title">${s.title}</div>
+          <div class="asr-meta">${s.genreLabel} · ${s.readTime} · ${fmt(s.price)}</div>
+        </div>
+        <button class="asr-del" onclick="deleteCustomStory(${s.id})">Remove</button>
+      </div>`).join('');
+}
+
+/* CART */
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1;
+  const s = allStories().find(x=>x.id===id);
+  showToast(`Added "${s.title}" to your cart`);
+  renderCart();
+}
+function removeFromCart(id){ delete cart[id]; renderCart(); }
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function cartTotal(){
+  return Object.entries(cart).reduce((sum,[id,qty])=>{
+    const s = allStories().find(x=>x.id===+id);
+    return sum + s.price*qty;
+  },0);
+}
+function renderCart(){
+  document.getElementById('cartCount').textContent = cartCount();
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+  const entries = Object.entries(cart);
+  if(entries.length===0){
+    itemsEl.innerHTML = `<div class="cart-empty"><span class="eyebrow">Cart</span>Your cart is empty — go find a story on a shelf you like.</div>`;
+    footerEl.innerHTML = '';
+    return;
+  }
+  itemsEl.innerHTML = entries.map(([id,qty])=>{
+    const s = allStories().find(x=>x.id===+id);
+    return `<div class="cart-item">
+      <div class="cart-item-cover cover--${s.genre}"></div>
+      <div class="cart-item-info">
+        <div class="ci-title">${s.title}</div>
+        <div class="ci-author">by ${s.author} · ${s.genreLabel}</div>
+        <div class="cart-item-row">
+          <span class="ci-price">${qty>1?qty+' × ':''}${fmt(s.price)}</span>
+          <button class="ci-remove" onclick="removeFromCart(${s.id})">Remove</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  footerEl.innerHTML = `
+    <div class="cart-total"><span>Subtotal</span><span>${fmt(cartTotal())}</span></div>
+    <button class="btn btn-primary" onclick="checkout()">Checkout</button>
+    <p class="cart-note">No shipping — delivered instantly, anywhere in the world 🌍</p>`;
+}
+function checkout(){ showToast('Demo store — connect a payment provider to go live 🎉'); }
+
+function openCart(){ document.getElementById('cartDrawer').classList.add('open'); document.getElementById('cartOverlay').classList.add('open'); }
+function closeCart(){ document.getElementById('cartDrawer').classList.remove('open'); document.getElementById('cartOverlay').classList.remove('open'); }
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('cartClose').addEventListener('click', closeCart);
+document.getElementById('cartOverlay').addEventListener('click', closeCart);
+
+/* ============ THEME ============ */
+const THEMES = [
+  { name:'Forest (Default)', cream:'#FBF7EC', creamDeep:'#F1E9D8', paper:'#FFFEFA', mintLight:'#DCF2E6', mint:'#A6E0C4', mintDeep:'#4C9B7C', honeyLight:'#FBE8C0', honey:'#F0C36D', honeyDeep:'#C9882B', ink:'#2E3B35', inkSoft:'#80918A' },
+  { name:'Rose Garden',       cream:'#FDF4F2', creamDeep:'#F5DDD8', paper:'#FFFCFB', mintLight:'#FADADD', mint:'#F4A7B0', mintDeep:'#B5445A', honeyLight:'#FDE8C8', honey:'#F5C07A', honeyDeep:'#C47A20', ink:'#2E1A20', inkSoft:'#8A6670' },
+  { name:'Ocean Dusk',        cream:'#EEF4FB', creamDeep:'#D8E6F5', paper:'#FAFCFF', mintLight:'#C8E0F8', mint:'#7CBAE0', mintDeep:'#1A6FA8', honeyLight:'#FBF0C8', honey:'#F0D06D', honeyDeep:'#B8860B', ink:'#0D2236', inkSoft:'#5A7A90' },
+  { name:'Lavender Haze',     cream:'#F5F2FB', creamDeep:'#E4DCFA', paper:'#FDFCFF', mintLight:'#E2D8FA', mint:'#B8A4ED', mintDeep:'#6B48CC', honeyLight:'#FAF0C8', honey:'#F0D46D', honeyDeep:'#A87A20', ink:'#1C1230', inkSoft:'#7A6890' },
+  { name:'Terracotta',        cream:'#FBF2EC', creamDeep:'#F5DDD0', paper:'#FFFCFA', mintLight:'#FAD8C8', mint:'#E8A48A', mintDeep:'#B05030', honeyLight:'#FBF0C0', honey:'#F0D06D', honeyDeep:'#B08020', ink:'#2E1A12', inkSoft:'#8A6860' },
+  { name:'Midnight Ink',      cream:'#1A1F1C', creamDeep:'#252E28', paper:'#1E2420', mintLight:'#1E3028', mint:'#3A7A60', mintDeep:'#5DBF94', honeyLight:'#2E2810', honey:'#7A6020', honeyDeep:'#E8C060', ink:'#D8E8E0', inkSoft:'#7A9888' },
+];
+
+const CUSTOM_VARS = [
+  { label:'Page background',   var:'--cream' },
+  { label:'Card borders',      var:'--cream-deep' },
+  { label:'Card surface',      var:'--paper' },
+  { label:'Accent light',      var:'--mint-light' },
+  { label:'Accent mid',        var:'--mint' },
+  { label:'Accent dark (CTA)', var:'--mint-deep' },
+  { label:'Secondary light',   var:'--honey-light' },
+  { label:'Secondary mid',     var:'--honey' },
+  { label:'Secondary dark',    var:'--honey-deep' },
+  { label:'Main text',         var:'--ink' },
+  { label:'Muted text',        var:'--ink-soft' },
+];
+
+let activeThemeIdx = 0;
+
+function applyTheme(t){
+  const r = document.documentElement.style;
+  r.setProperty('--cream', t.cream);
+  r.setProperty('--cream-deep', t.creamDeep);
+  r.setProperty('--paper', t.paper);
+  r.setProperty('--mint-light', t.mintLight);
+  r.setProperty('--mint', t.mint);
+  r.setProperty('--mint-deep', t.mintDeep);
+  r.setProperty('--honey-light', t.honeyLight);
+  r.setProperty('--honey', t.honey);
+  r.setProperty('--honey-deep', t.honeyDeep);
+  r.setProperty('--ink', t.ink);
+  r.setProperty('--ink-soft', t.inkSoft);
+  // sync custom pickers
+  syncPickersToCurrent();
+}
+
+function syncPickersToCurrent(){
+  const style = getComputedStyle(document.documentElement);
+  CUSTOM_VARS.forEach(cv=>{
+    const el = document.getElementById('cpick-' + cv.var.replace(/--/,'').replace(/-/g,'_'));
+    if(el) el.value = rgbToHex(style.getPropertyValue(cv.var).trim());
+  });
+}
+
+function rgbToHex(color){
+  if(color.startsWith('#')) return color.length===7 ? color : expandHex(color);
+  const m = color.match(/\d+/g);
+  if(!m) return '#000000';
+  return '#' + m.slice(0,3).map(n=>parseInt(n).toString(16).padStart(2,'0')).join('');
+}
+function expandHex(h){ return h.length===4 ? '#'+h[1]+h[1]+h[2]+h[2]+h[3]+h[3] : h; }
+
+function renderThemePanel(){
+  // Presets
+  const presetsEl = document.getElementById('themePresets');
+  presetsEl.innerHTML = THEMES.map((t,i)=>`
+    <div class="theme-preset-card${i===activeThemeIdx?' active':''}" onclick="selectPreset(${i})">
+      <div class="theme-preset-swatch">
+        <span style="background:${t.cream}"></span>
+        <span style="background:${t.mint}"></span>
+        <span style="background:${t.mintDeep}"></span>
+        <span style="background:${t.honey}"></span>
+        <span style="background:${t.ink}"></span>
+      </div>
+      <div class="theme-preset-name">${t.name}</div>
+    </div>`).join('');
+
+  // Custom pickers
+  const customEl = document.getElementById('themeCustomGrid');
+  customEl.innerHTML = CUSTOM_VARS.map(cv=>{
+    const pickId = 'cpick-' + cv.var.replace(/--/,'').replace(/-/g,'_');
+    return `<div class="color-row">
+      <label for="${pickId}">${cv.label}</label>
+      <input type="color" id="${pickId}" data-var="${cv.var}">
+    </div>`;
+  }).join('');
+  syncPickersToCurrent();
+}
+
+function selectPreset(i){
+  activeThemeIdx = i;
+  applyTheme(THEMES[i]);
+  document.querySelectorAll('.theme-preset-card').forEach((c,idx)=> c.classList.toggle('active', idx===i));
+  showToast(`Theme: ${THEMES[i].name}`);
+}
+
+function applyCustomTheme(){
+  CUSTOM_VARS.forEach(cv=>{
+    const el = document.getElementById('cpick-' + cv.var.replace(/--/,'').replace(/-/g,'_'));
+    if(el) document.documentElement.style.setProperty(cv.var, el.value);
+  });
+  activeThemeIdx = -1;
+  document.querySelectorAll('.theme-preset-card').forEach(c=>c.classList.remove('active'));
+  showToast('Custom theme applied ✓');
+}
+
+function resetTheme(){
+  selectPreset(0);
+  showToast('Theme reset to default');
+}
+
+function openTheme(){ renderThemePanel(); document.getElementById('themeDrawer').classList.add('open'); document.getElementById('themeOverlay').classList.add('open'); }
+function closeTheme(){ document.getElementById('themeDrawer').classList.remove('open'); document.getElementById('themeOverlay').classList.remove('open'); }
+document.getElementById('themeBtn').addEventListener('click', openTheme);
+document.getElementById('themeClose').addEventListener('click', closeTheme);
+document.getElementById('themeOverlay').addEventListener('click', closeTheme);
+
+/* TOAST */
+let toastTimer;
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
+
+/* ESC */
+document.addEventListener('keydown', e=>{ if(e.key==='Escape'){ closeModal(); closeCart(); closeReader(); closeAdmin(); closeTheme(); } });
+
+/* INIT */
+renderTabs();
+renderGrid('genreGrid', getGenreList());
+renderGrid('collectionGrid', getCollectionList());
+renderCart();
+</script>
+</body>
+</html>
